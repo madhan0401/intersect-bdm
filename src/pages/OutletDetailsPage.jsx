@@ -80,7 +80,7 @@ export default function OutletDetailsPage({
         <div className="flex items-center gap-2.5">
           <button
             onClick={() => onTogglePlan(outlet.outletCode)}
-            className={`inline-flex items-center gap-1.5 rounded-lg border px-3.5 py-2 text-sm font-medium transition ${
+            className={`inline-flex items-center gap-1.5 rounded-full border px-4 py-2 text-xs font-bold transition sm:text-sm ${
               isPlanned
                 ? 'border-brand-200 bg-brand-50 text-brand-700'
                 : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
@@ -98,7 +98,7 @@ export default function OutletDetailsPage({
           </button>
           <button
             onClick={() => onStartVisit(outlet.outletCode)}
-            className="inline-flex items-center gap-2 rounded-lg bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-700"
+            className="inline-flex items-center gap-2 rounded-full bg-emerald-500 px-5 py-2.5 text-xs font-bold text-white shadow-sm transition hover:bg-emerald-600 sm:text-sm"
           >
             <PlayCircle className="h-4 w-4" />
             START VISIT
@@ -107,7 +107,7 @@ export default function OutletDetailsPage({
       </div>
 
       {/* Outlet Header Card */}
-      <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+      <div className="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-card">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
             <div className="flex flex-wrap items-center gap-2">
@@ -209,7 +209,7 @@ export default function OutletDetailsPage({
 
       {/* Billing KPIs + 6-Month Chart */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-        <div className="space-y-4 rounded-xl border border-slate-200 bg-white p-5 shadow-sm lg:col-span-8">
+        <div className="space-y-4 rounded-2xl border border-slate-200/90 bg-white p-5 shadow-card lg:col-span-8">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h2 className="text-base font-semibold text-navy-900">6-Month Billing Performance</h2>
@@ -298,7 +298,7 @@ export default function OutletDetailsPage({
         </div>
 
         {/* Business Insights Card */}
-        <div className="space-y-4 rounded-xl border border-slate-200 bg-white p-5 shadow-sm lg:col-span-4">
+        <div className="space-y-4 rounded-2xl border border-slate-200/90 bg-white p-5 shadow-card lg:col-span-4">
           <div className="flex items-center gap-2">
             <Lightbulb className="h-4 w-4 text-brand-600" />
             <h2 className="text-base font-semibold text-navy-900">Business Insights</h2>
@@ -325,7 +325,7 @@ export default function OutletDetailsPage({
 
       {/* Visit History (Separated: App-Created vs Read-Only Imported) */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-        <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+        <section className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-card">
           <div className="mb-3 flex items-center justify-between">
             <h2 className="text-sm font-semibold text-navy-900">New App-Recorded Visits</h2>
             <span className="rounded bg-brand-50 px-2 py-0.5 text-[10px] font-semibold text-brand-700">

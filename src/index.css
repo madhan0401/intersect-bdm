@@ -7,11 +7,46 @@
     font-family: 'Inter', system-ui, -apple-system, sans-serif;
   }
   body {
-    background-color: #f8fafc;
+    background-color: #eef4fa;
     color: #0f172a;
   }
 }
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
+}
+
+.app-header-gradient {
+  background: linear-gradient(90deg, #0062df 0%, #0077f5 52%, #0092e6 100%);
+}
+
+.route-map-bg {
+  background:
+    radial-gradient(circle at 18% 28%, rgba(214, 245, 232, 0.72), transparent 46%),
+    radial-gradient(circle at 82% 24%, rgba(209, 239, 255, 0.78), transparent 48%),
+    linear-gradient(135deg, #ecf7ff 0%, #eff8f3 50%, #e7f3fb 100%);
+  position: relative;
+}
+
+.route-map-grid {
+  background-image:
+    linear-gradient(to right, rgba(14, 116, 180, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(14, 116, 180, 0.06) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+/* Custom sleek scrollbars for beat sidebar */
+.slim-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.slim-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.slim-scroll::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+.slim-scroll::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
 }

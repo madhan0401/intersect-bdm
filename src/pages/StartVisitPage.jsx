@@ -113,7 +113,7 @@ export default function StartVisitPage({
 
       <VisitProgress currentStep="start_visit" />
 
-      <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm space-y-5">
+      <div className="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-card space-y-5">
         <div>
           <span className="rounded bg-slate-100 px-2 py-0.5 font-mono text-xs font-semibold text-slate-700">
             {outlet.outletCode}
@@ -262,7 +262,7 @@ export default function StartVisitPage({
         <button
           type="button"
           onClick={onContinue}
-          className="flex w-full items-center justify-center gap-2 rounded-lg bg-brand-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-brand-700"
+          className="flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#0A6CE8] to-[#1E88FF] px-5 py-3 text-sm font-bold text-white shadow-pill transition hover:brightness-110"
         >
           Continue to Business Checklist
           <ArrowRight className="h-4 w-4" />

@@ -5,32 +5,47 @@ A practical, client-side React + Vite web application built for Business Develop
 ## Problem Statement
 Around 820 outlet records exist across 12 Tamil Nadu territories, yet fewer than 300 bill in a given month (457 active in Feb 2026 → 279 active in Jul 2026). Existing visit logs lack structured conversation capture, contain missing fields and cross-territory entries, and rely on GPS assumptions that break when multiple shops share the same building. This app helps BDMs prioritize follow-ups, review 6-month billing history before walking in, capture structured visits (≤ 5 questions), and persist reliable visit records.
 
-## Core User Journey
+## Navigation & Core User Journey
+The interface uses a clean top-bar menu layout (with mobile bottom navigation) so each task lives on its own focused view instead of crowding everything onto one page:
+
+- **Beat Plan (Default):** Left sidebar outlet queue with progress bar and `All / Done / Pending` tabs, interactive route map with clickable pins and floating **GPS Check-In** CTA, 4 KPI cards (visited count, billing/order total, Haversine route span, historical avg visit duration), **Current Outlet** & **Billing/Visit Snapshot** cards, **Route Timeline**, and **Day Summary**.
+- **Home:** Executive overview with quick-launch menu cards, 6-month billing trend chart, and top 5 priority follow-ups.
+- **Outlets:** Searchable, filterable, sortable directory of all 820 real records from `outlets.csv`. Clicking any outlet opens **Outlet Details** (6-month Recharts billing chart, data-driven insights, status mismatch alerts, shared-wall/duplicate warnings, and read-only historical visits).
+- **Visits:** Two strictly separated tabs — **App-Saved Visits** (`localStorage`, clickable detail modal) and **Imported Log** (5,904 read-only records from `visit-log.csv`).
+- **Reports:** Monthly billing bar chart (`Value`/`Units` toggle), outlet status donut chart, territory performance leaderboard, data quality summary, and **Export App Visits CSV**.
+
+### Visit Capture Flow (Focused Core MVP)
 ```
-BDM Dashboard
-  → Select Outlet (Outlet List or Dashboard)
-  → View 6-Month Billing History & Insights (Outlet Details)
-  → Start Visit & Capture Browser GPS
-  → Complete Outlet-Type Business Checklist (max 5 questions)
-  → Record Visit Outcome (validated + confirmation modal)
-  → Save & Review in Visit History (persisted in LocalStorage)
+Beat Plan / Outlets
+  → Select Outlet (e.g., OA0758 Prime Mobile — Madurai)
+  → Review 6-Month Billing & Insights
+  → GPS Check-In (StartVisitPage — Browser Geolocation + shared-building warning)
+  → Complete Outlet-Type Checklist (ChecklistPage — max 5 questions)
+  → Record Visit Outcome (VisitOutcomePage — validated + confirmation modal)
+  → Save & Review (persisted in LocalStorage, duplicate-protected)
 ```
 
-## Features
-- **BDM Dashboard:** Assigned outlets, app-created Today's Plan (clearly separated from CSV data), completed/pending counts, active vs. follow-up outlets, search, status/town filters, and recent activity.
-- **Outlet List:** All 820 real records from `outlets.csv`, search by name/code/town, filter by billing status or BDM, sort by 6-month billing, latest billing, name, or last visit, and bookmark into Today's Plan.
-- **Outlet Details:** Master metadata (explicitly noting missing street addresses), derived town→territory BDM mapping, Recharts 6-month billing chart (Value ₹ / Units toggle), total & latest billing, MoM change, data-driven insights, shared-wall/duplicate warnings, read-only imported visits, and **START VISIT**.
-- **Start Visit & GPS:** Captures session timestamp and requests real Browser Geolocation (`lat`, `lon`, `accuracy`, distance from CSV pin when available) with clear error states if denied. Explicitly notes the **shared-building GPS limitation** and reserves future `qrVerification` and `ownerConfirmation` fields.
-- **Business Visit Checklist:** Maximum **5 questions**, tailored to actual CSV `Type` values (`Premium Reseller`, `Mobile Specialist`, `General Trade`, `Multi-Yard`), mobile-friendly inputs, draft saving.
-- **Visit Outcome:** Summary, conditional payment/order amounts, problems, agreed actions, follow-up date, validation, and confirmation modal before saving.
-- **Visit History:** Two separate tabs — **App-Saved Visits** (LocalStorage, clickable full detail modal) and **Imported Log** (5,904 read-only records from `visit-log.csv`).
+## Quick Start (One Command on a Clean Machine)
+Requires **Node.js ≥ 18**.
+
+```bash
+npm install && npm run dev
+```
+
+Open **http://localhost:5173**.
+
+For a production build check:
+```bash
+npm run build
+npm run preview
+```
 
 ## Technology Stack
-- React.js 18 + Vite 6 (JavaScript)
-- Tailwind CSS 3 + Lucide React icons
-- Recharts (interactive 6-month billing charts)
-- PapaParse (CSV ingestion & parsing from `data/*.csv`)
-- Browser Geolocation API + `localStorage` persistence (zero backend/Supabase required)
+- **React 18 + Vite 6** (JavaScript)
+- **Tailwind CSS 3 + Lucide React** icons
+- **Recharts** (interactive billing area/bar/donut charts)
+- **PapaParse** (in-browser CSV ingestion from `data/*.csv`)
+- **Browser Geolocation API + `localStorage`** (zero backend/database setup required)
 
 ## Project Structure
 ```
@@ -44,70 +59,53 @@ intersect-bdm/
 │   ├── components/          # StatusBadge, ConfirmModal, VisitProgress
 │   ├── data/                # dataProcessor.js (PapaParse + normalization + insights)
 │   ├── hooks/               # useAppData.js
-│   ├── layouts/             # AppLayout.jsx (sidebar + mobile bottom nav)
-│   ├── pages/               # Dashboard, OutletList, OutletDetails, StartVisit, Checklist, VisitOutcome, VisitHistory
+│   ├── layouts/             # AppLayout.jsx (blue gradient menu bar + sub-toolbar + footer)
+│   ├── pages/               # BeatPlanPage, HomePage, OutletListPage, OutletDetailsPage,
+│   │                        # StartVisitPage, ChecklistPage, VisitOutcomePage, VisitHistoryPage, ReportsPage
 │   ├── utils/               # checklists.js, formatters.js, storage.js
 │   ├── App.jsx
 │   ├── index.css
 │   └── main.jsx
 ├── vercel.json              # SPA routing rewrite for Vercel
 ├── vite.config.js           # assetsInlineLimit: 0 so all 4 CSVs emit cleanly
+├── AI-USAGE.md
 └── package.json
 ```
 
-## Installation & Running Locally
-Requires **Node.js ≥ 18**.
+## Assumptions & Data Rules
+| File | Rows | Key Assumptions / Issues Found |
+| --- | ---: | --- |
+| `bdms.csv` | 12 | `BDM004` phone is `0`; `BDM005` phone is blank. |
+| `outlets.csv` | 820 | 9 blank names; 57 blank phones; 108 missing credit days; 108 missing lat/lon; 77 blank statuses; town aliases (`Mdu`, `Madras`, `Cbe`, `Tanjore`, `Nellai`, `Tiruchirappalli`, `Tiruppur`); **no street address or `BDM Code` column**. |
+| `billing-monthly.csv` | 2,142 | Covers `2026-02` to `2026-07`. Missing month rows are treated as `0` billing. |
+| `visit-log.csv` | 5,904 | Mixed date formats (`DD/MM/YYYY` & `YYYY-MM-DD`); 231 blank outlet names; 811 blank durations; 534 blank purposes; 2,262 blank remarks. |
 
-```bash
-npm install
-npm run dev
-```
+- **BDM Territory Mapping:** Because `outlets.csv` has no `BDM Code` column, outlets are assigned by matching normalized `Town` → `bdms.csv` `Territory` (all 820 matched, 0 unassigned).
+- **Billing Status Rule (6 months: Feb–Jul 2026):**
+  - **Active (241):** Billed in Jul 2026 and not steeply declining.
+  - **Declining (38):** Billed in Jun/Jul 2026, but May–Jul units fell below 65% of Feb–Apr units.
+  - **Missed Jul (50):** Billed in May or Jun 2026, zero in Jul 2026.
+  - **No Recent Billing / Dormant (163):** Billed in Feb–Apr 2026, zero in May–Jul 2026. *Flagged for follow-up — never assumed closed.*
+  - **No Billing (6m) (328):** Zero billing rows across all 6 supplied months.
+- **Today’s Beat Queue:** Because the supplied CSVs contain no daily schedule, **Beat Plan** shows your bookmarked outlets when present, and otherwise surfaces the top 6 priority follow-up outlets for the selected BDM (clearly badged `Priority`).
 
-Open **http://localhost:5173**.
+## What Was Deliberately Left Out (and Why)
+- **No backend / Supabase / authentication / SMS OTP / WhatsApp API:** Left out intentionally so the repo runs immediately with `npm install && npm run dev` on any clean machine with zero API keys or env setup, keeping focus on the single most valuable BDM flow.
+- **No invented street addresses or fake live orders:** Missing street addresses and schedules are labeled honestly rather than fabricated.
+- **No counter-level QR scan / owner OTP verification yet:** GPS alone cannot disambiguate shops sharing a building wall within ±20–50m drift. Instead of pretending GPS proves identity, the UI displays an explicit warning when nearby outlets exist (≤ 250m) and reserves `qrVerification` and `ownerConfirmation` fields in the saved visit schema.
+- **No write-back to historical CSVs:** Imported visits in `visit-log.csv` remain strictly read-only to preserve audit integrity.
 
-For a production build check:
-```bash
-npm run build
-npm run preview
-```
-
-## Dataset Inspection & Data Rules
-| File | Rows | Key Columns | Notable Issues Found |
-| --- | ---: | --- | --- |
-| `bdms.csv` | 12 | `BDM Code`, `Name`, `Territory`, `Phone`, `Joined` | `BDM004` phone is `0`; `BDM005` phone is blank. |
-| `outlets.csv` | 820 | `Outlet Code`, `Outlet Name`, `Type`, `Town`, `Owner Name`, `Phone`, `Onboarded`, `Credit Days`, `Latitude`, `Longitude`, `Status` | 9 blank names; 57 blank phones; 108 missing credit days; 108 missing lat/lon; 77 blank statuses; town aliases (`Mdu`, `Madras`, `Cbe`, `Tanjore`, `Nellai`, `Tiruchirappalli`, `Tiruppur`); **no street address or `BDM Code` column**. |
-| `billing-monthly.csv` | 2,142 | `Outlet Code`, `Month`, `Units`, `Value` | Covers `2026-02` to `2026-07`. Missing month rows are treated as 0 billing. Zero duplicate `(Outlet, Month)` pairs. |
-| `visit-log.csv` | 5,904 | `Visit ID`, `BDM Code`, `BDM Name`, `Outlet Code`, `Outlet Name`, `Visit Date`, `Check In`, `Duration (mins)`, `Purpose`, `Remarks` | Mixed date formats (`DD/MM/YYYY` & `YYYY-MM-DD`); 231 blank outlet names; 811 blank durations; 534 blank purposes; 2,262 blank remarks. |
-
-### Billing Classification Rule (6 Months: Feb–Jul 2026)
-- **Active (241 outlets):** Billed in Jul 2026 and not steeply declining.
-- **Declining (38 outlets):** Billed in Jun/Jul 2026, but May–Jul units fell below 65% of Feb–Apr units.
-- **Missed Jul (50 outlets):** Billed in May or Jun 2026, zero billing in Jul 2026.
-- **No Recent Billing / Dormant (163 outlets):** Billed in Feb–Apr 2026, zero in May–Jul 2026. *Flagged for follow-up — never assumed permanently closed.*
-- **No Billing (6m) (328 outlets):** Zero billing rows across all 6 supplied months.
-
-### BDM Territory Mapping
-Because `outlets.csv` has no `BDM Code` column, outlets are assigned by matching normalized `Town` → `bdms.csv` `Territory`. All 820 outlets matched a valid BDM (0 unassigned).
-
-## Limitations & Features Deliberately Excluded
-- **No street addresses or daily schedules in supplied CSVs:** Street addresses are clearly marked unavailable; Today's Plan is user-created in `localStorage` rather than invented.
-- **GPS alone cannot confirm exact shopfront identity:** Three outlets can share one building within normal GPS drift. QR scan / owner confirmation fields are prepared in the saved record model (`qrVerification`, `ownerConfirmation`) for future rollout.
-- **No backend / Supabase / auth / SMS OTP / WhatsApp API:** Excluded deliberately to keep setup zero-friction and match the MVP scope (`npm install && npm run dev`, `localStorage` persistence).
-- **Read-only historical CSVs:** Imported visits in `visit-log.csv` are never modified or overwritten.
-
-## Future Improvements
-1. Counter-specific QR code scan or rotating owner OTP to disambiguate shared-wall shops.
-2. Backend database (e.g., Postgres/Supabase) with phone-OTP authentication for multi-device sync across BDMs.
-3. Invoice-level outstanding dues ledger and credit aging warnings.
-4. Back-office ticketing triggered from recorded blockers (`Margin`, `Credit`, `Stock`).
+## What I Would Do Next
+1. **Shared-wall disambiguation:** Counter-specific QR code scan or rotating owner OTP to confirm exact shopfront identity.
+2. **Backend sync & auth:** Postgres/Supabase backend with phone-OTP login for multi-device BDM sync and manager dashboards.
+3. **Invoice-level collections & credit aging:** Integrate real outstanding dues per outlet rather than relying solely on billing totals.
+4. **Actionable follow-up routing:** Auto-create tickets for back-office blockers (`Margin`, `Credit`, `Display`, `Stock`) captured in the checklist.
+5. **Real map tiles / turn-by-turn navigation:** Optional Leaflet/Mapbox integration with deep-linking to Google Maps directions (currently uses a lightweight zero-key SVG route map).
 
 ## Deploying to Vercel
-1. Push this folder to a GitHub repository.
-2. Import the repository in **Vercel** (`Framework Preset: Vite`, Build Command: `npm run build`, Output Directory: `dist`).
-3. `vercel.json` is already configured for SPA route rewrites, and `vite.config.js` emits all 4 CSVs as static assets.
+1. Push this repository to GitHub.
+2. Import it in **Vercel** (`Framework Preset: Vite`, Build Command: `npm run build`, Output Directory: `dist`).
+3. `vercel.json` is already configured for SPA rewrites, and `vite.config.js` emits all 4 CSVs as static assets.
 
-## Testing Summary (Executed Locally)
-- `npm install` — passed (171 packages, 0 vulnerabilities).
-- `npm run build` — passed (all 4 CSV assets emitted under `dist/assets/`).
-- PapaParse data check — verified exact counts (`12` BDMs, `820` outlets, `2,142` billing rows, `5,904` visits), `0` unmatched towns, billing classification totals summing to `820` (`241/38/50/163/328`), and `≤ 5` checklist questions for all 4 outlet types.
-- LocalStorage persistence check — verified `saveCompletedVisit()` persists new records and blocks duplicate submissions.
+## Note on Unused File
+- `src/pages/DashboardPage.jsx` from the initial draft was superseded by `HomePage.jsx` and `BeatPlanPage.jsx` and can be safely removed if desired (it is not imported anywhere).

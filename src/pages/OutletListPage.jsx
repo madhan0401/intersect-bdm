@@ -71,16 +71,16 @@ export default function OutletListPage({
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight text-navy-900">Outlets</h1>
+        <h1 className="text-2xl font-extrabold tracking-tight text-navy-900">Outlets Directory</h1>
         <p className="mt-1 text-sm text-slate-600">
-          {data.outlets.length} actual records from{' '}
-          <code className="rounded bg-slate-100 px-1 py-0.5 font-mono text-xs">outlets.csv</code>{' '}
-          · Showing {filtered.length} matching outlets
+          {data.outlets.length} retail records from{' '}
+          <code className="rounded bg-white px-1.5 py-0.5 font-mono text-xs ring-1 ring-slate-200">outlets.csv</code>{' '}
+          · Showing <strong className="text-navy-900">{filtered.length}</strong> matching outlets
         </p>
       </div>
 
       {/* Filters */}
-      <div className="grid grid-cols-1 gap-3 rounded-xl border border-slate-200 bg-white p-4 shadow-sm md:grid-cols-4">
+      <div className="grid grid-cols-1 gap-3 rounded-2xl border border-slate-200/90 bg-white p-4 shadow-card md:grid-cols-4">
         <div className="relative">
           <Search className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
           <input
@@ -139,7 +139,7 @@ export default function OutletListPage({
       </div>
 
       {/* Table (Desktop) & Card List (Mobile) */}
-      <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+      <div className="overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-card">
         <div className="hidden overflow-x-auto md:block">
           <table className="w-full text-left text-sm">
             <thead className="border-b border-slate-200 bg-slate-50 text-xs font-semibold uppercase tracking-wide text-slate-500">

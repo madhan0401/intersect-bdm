@@ -62,23 +62,23 @@ export default function VisitHistoryPage({
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight text-navy-900">Visit History</h1>
+        <h1 className="text-2xl font-extrabold tracking-tight text-navy-900">Visit History</h1>
         <p className="mt-1 text-sm text-slate-600">
           App-created visits (persisted in LocalStorage) are strictly separated from read-only
-          imported records from <code className="font-mono text-xs">visit-log.csv</code>.
+          imported records from <code className="rounded bg-white px-1.5 py-0.5 font-mono text-xs ring-1 ring-slate-200">visit-log.csv</code>.
         </p>
       </div>
 
       {/* Tabs & Search */}
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex rounded-lg border border-slate-200 bg-white p-1">
+        <div className="flex rounded-full border border-slate-200 bg-white p-1 shadow-sm">
           <button
             onClick={() => {
               setTab('saved');
               setPage(1);
             }}
-            className={`rounded-md px-4 py-1.5 text-sm font-medium transition ${
-              tab === 'saved' ? 'bg-navy-900 text-white' : 'text-slate-600 hover:bg-slate-100'
+            className={`rounded-full px-4 py-1.5 text-xs font-bold transition sm:text-sm ${
+              tab === 'saved' ? 'bg-brand-600 text-white shadow-sm' : 'text-slate-600 hover:bg-slate-100'
             }`}
           >
             App-Saved Visits ({savedVisits.length})
@@ -88,8 +88,8 @@ export default function VisitHistoryPage({
               setTab('imported');
               setPage(1);
             }}
-            className={`rounded-md px-4 py-1.5 text-sm font-medium transition ${
-              tab === 'imported' ? 'bg-navy-900 text-white' : 'text-slate-600 hover:bg-slate-100'
+            className={`rounded-full px-4 py-1.5 text-xs font-bold transition sm:text-sm ${
+              tab === 'imported' ? 'bg-brand-600 text-white shadow-sm' : 'text-slate-600 hover:bg-slate-100'
             }`}
           >
             Imported Log ({data.importedVisits.length.toLocaleString()})
@@ -113,7 +113,7 @@ export default function VisitHistoryPage({
 
       {/* Saved App Visits */}
       {tab === 'saved' && (
-        <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+        <div className="overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-card">
           {filteredSaved.length === 0 ? (
             <div className="p-10 text-center text-sm text-slate-500">
               {savedVisits.length === 0
@@ -168,7 +168,7 @@ export default function VisitHistoryPage({
 
       {/* Read-Only Imported Visit Log */}
       {tab === 'imported' && (
-        <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+        <div className="overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-card">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
               <thead className="border-b border-slate-200 bg-slate-50 uppercase tracking-wide text-slate-500">

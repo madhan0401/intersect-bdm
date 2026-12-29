@@ -10,7 +10,7 @@ const STEPS = [
 export default function VisitProgress({ currentStep }) {
   const currentIdx = STEPS.findIndex((s) => s.id === currentStep);
   return (
-    <div className="flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-3 shadow-sm">
+    <div className="flex items-center gap-2 rounded-2xl border border-slate-200/90 bg-white px-4 py-3 shadow-card">
       {STEPS.map((step, idx) => {
         const done = idx < currentIdx;
         const active = idx === currentIdx;
