@@ -1,5 +1,8 @@
 # Intersect — BDM Field Visit Management System
 
+**Live Demo:** https://intersect-bdm-app.vercel.app/  
+**GitHub Repo:** https://github.com/madhan0401/intersect-bdm
+
 A practical, client-side React + Vite web application built for Business Development Managers (BDMs) visiting Apple iPhone retail outlets across Tamil Nadu.
 
 ## Problem Statement
